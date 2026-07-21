@@ -434,7 +434,7 @@ function drawC(dir,spd){
   .forEach(function(p){var r=(p.a-90)*Math.PI/180;ctx.fillStyle=p.c;ctx.fillText(p.l,cx+(R-17)*Math.cos(r),cy+(R-17)*Math.sin(r));});
   var bf=beaufort(spd),col=bf>=9?'#ff3b60':bf>=7?'#ff8c42':bf>=5?'#ffe033':'#00e5ff';
   var AL=R*0.62;
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(((dir+180)%360)*Math.PI/180);
+  ctx.save();ctx.translate(cx,cy);ctx.rotate((dir%360)*Math.PI/180);
   ctx.shadowColor=col;ctx.shadowBlur=16;
   ctx.beginPath();ctx.moveTo(0,AL*.4);ctx.lineTo(0,-AL);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke();
   ctx.beginPath();ctx.moveTo(0,-AL);ctx.lineTo(-10,-AL+18);ctx.lineTo(10,-AL+18);ctx.closePath();ctx.fillStyle=col;ctx.fill();
