@@ -394,10 +394,21 @@ function updateDrift(){
   }
 }
 
+/* ════ COMMANDES SIGNÉES (clé de bord, vérifiée par Node-RED) ════ */
+if(location.hash==='#nouvelle-cle')localStorage.removeItem('vf_cmd_key');
+function vfKey(){var k=localStorage.getItem('vf_cmd_key');if(!k){k=(prompt('Clé de commande Marannah (une seule fois sur cet appareil) :')||'').trim();if(k)localStorage.setItem('vf_cmd_key',k);}return k;}
+async function vfSignedPublish(topic,obj){
+var k=vfKey();if(!k||!mqttClient)return false;
+obj.ts=Date.now();var b=JSON.stringify(obj),enc=new TextEncoder();
+var ck=await crypto.subtle.importKey('raw',enc.encode(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+var sig=new Uint8Array(await crypto.subtle.sign('HMAC',ck,enc.encode(topic+'\n'+b)));
+var s=Array.from(sig).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+mqttClient.publish(topic,JSON.stringify({b:b,s:s}));return true;}
+
 /* ════ PILOTE ════ */
 function apCmd(cmd){
   if(!mqttClient){T('apLog','⚠ MQTT non connecté');return;}
-  mqttClient.publish('voilesfilantes/autopilot/cmd',JSON.stringify({cmd:cmd,ts:Date.now()}));
+  vfSignedPublish('voilesfilantes/autopilot/cmd',{cmd:cmd});
   var labels={'auto':'✅ Engagement AUTO','standby':'⛔ STANDBY','port1':'◀ -1° bâbord','port10':'◀◀ -10° bâbord','stbd1':'▶ +1° tribord','stbd10':'▶▶ +10° tribord'};
   T('apLog',new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+(labels[cmd]||cmd)+' envoyé');
 }
@@ -406,7 +417,7 @@ function apSetMode(mode){
   if(!mqttClient){T('apLog','⚠ MQTT non connecté');return;}
   document.querySelectorAll('.ap-mode-btn').forEach(function(b){b.classList.remove('on');});
   var el=document.getElementById('apMode-'+mode);if(el)el.classList.add('on');
-  mqttClient.publish('voilesfilantes/autopilot/cmd',JSON.stringify({cmd:'mode',mode:mode,ts:Date.now()}));
+  vfSignedPublish('voilesfilantes/autopilot/cmd',{cmd:'mode',mode:mode});
   var n={'auto':'Cap magnétique','wind':'Vent','track':'Route (Track)'};
   T('apMode','Mode : '+(n[mode]||mode));
   T('apLog',new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · Mode → '+(n[mode]||mode));
