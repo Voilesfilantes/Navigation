@@ -427,8 +427,10 @@ function updateAP(d){
   var badge=document.getElementById('apBadge'),dot=document.getElementById('apDot');
   if(d.state==='auto'||d.state==='Auto'){badge.textContent='AUTO';badge.className='ap-badge ap-auto';dot.className='bdot live';}
   else if(d.state==='wind'||d.state==='Wind'){badge.textContent='VENT';badge.className='ap-badge ap-wind';dot.className='bdot live';}
-  else{badge.textContent='STANDBY';badge.className='ap-badge ap-standby';dot.className='bdot';}
-  if(d.heading!==undefined)T('apTarget',Math.round(parseFloat(d.heading)));
+  else if(d.state==='route'||d.state==='Route'){badge.textContent='ROUTE';badge.className='ap-badge ap-auto';dot.className='bdot live';}
+else{badge.textContent='STANDBY';badge.className='ap-badge ap-standby';dot.className='bdot';}
+  T('apMode','Mode : '+({auto:'Cap magnétique',wind:'Vent',route:'Route (Track)',standby:'Standby'}[String(d.state).toLowerCase()]||d.state||'—'));
+T('apTarget',d.heading!=null?Math.round(parseFloat(d.heading)):'—');
 }
 
 /* ════ COMPAS ════ */
