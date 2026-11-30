@@ -1,466 +1,429 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
 <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🧭 Marannah · Navigation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#020a12;--p1:#071828;--bd:#1a3d5e;--bdhi:#2a5580;
-      --cyan:#00e5ff;--cdim:#00aacc;--orange:#ff8c42;--green:#00ff99;
-      --red:#ff3b60;--yellow:#ffe033;--gold:#ffbe33;--blue:#4db8ff;
-      --text:#c8dff0;--muted:#5a85a8;--white:#f0f8ff;
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;min-height:100vh}
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#061325">
+<title>Marannah · Navigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061325;--bg2:#081a31;--card:#0c2342;--card2:#0f2a4f;--line:#1c3a63;--line2:#28507f;
+  --gold:#d9ab3a;--gold2:#f0c75e;--sand:#f3ead3;--text:#dde7f2;--muted:#7f97b4;
+  --green:#3ddc97;--red:#ff5a6e;--orange:#ff9f43;--yellow:#ffd34d;--blue:#5ab0ff;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.night{filter:brightness(.55) sepia(1) hue-rotate(-28deg) saturate(4)}
+body{background:radial-gradient(1200px 500px at 50% -200px,#0f2f57 0%,transparent 70%),var(--bg);color:var(--text);font-family:'Barlow',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.num{font-family:'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;font-weight:600}
+button{font:inherit;cursor:pointer}
 
-    /* HEADER */
-    .hdr{background:linear-gradient(135deg,#040e1a,#071828);border-bottom:2px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.9)}
-    .brand{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;color:var(--white);letter-spacing:.15em}
-    .brand-sub{font-size:10px;color:var(--muted);margin-top:2px}
-    .hdr-right{display:flex;align-items:center;gap:10px}
-    .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);display:inline-block;box-shadow:0 0 8px var(--yellow)}
-    .dot.live{background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2s infinite}
-    .dot.err{background:var(--red)}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-    .back-btn{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cdim);text-decoration:none;border:1px solid var(--bd);padding:4px 10px;border-radius:3px}
-    .back-btn:hover{color:var(--cyan);border-color:var(--cdim)}
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(6,19,37,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#a87b1c);display:grid;place-items:center;font-size:18px;color:#061325;flex-shrink:0}
+.logo b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:19px;letter-spacing:.12em;color:var(--sand)}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--muted);white-space:nowrap;background:rgba(0,0,0,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot.warn{background:var(--yellow)}
+.dot.err{background:var(--red)}
+.ibtn{border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--text);border-radius:10px;width:36px;height:34px;display:grid;place-items:center;font-size:16px;text-decoration:none}
+.ibtn.on{border-color:var(--gold);color:var(--gold)}
 
-    /* MQTT STATUS */
-    .mqtt-bar{background:#04101e;border-bottom:1px solid var(--bd);padding:8px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-    .badge{display:inline-flex;align-items:center;gap:7px;font-family:'Share Tech Mono',monospace;font-size:11px}
-    .bdot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
-    .bdot.live{background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite}
-    .bdot.err{background:var(--red)}
-    .bdot.warn{background:var(--yellow)}
-    .btn-sm{background:transparent;border:1px solid var(--bd);color:var(--muted);font-size:12px;padding:5px 12px;cursor:pointer;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-weight:600}
-    .btn-sm:hover{border-color:var(--bdhi);color:var(--text)}
+/* Collision banner */
+#coll{display:none;position:sticky;top:55px;z-index:49;background:#b3132b;color:#fff;padding:12px 16px;align-items:center;gap:12px;animation:cb 1s steps(2,start) infinite;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#coll b{font-family:'Barlow Condensed',sans-serif;font-size:20px;letter-spacing:.05em}
+#coll span{flex:1;font-weight:600}
+#coll button{background:#fff;color:#b3132b;border:0;border-radius:8px;padding:8px 12px;font-weight:700}
+@keyframes cb{50%{background:#7a0c1d}}
 
-    /* MAIN */
-    .main{max-width:1200px;margin:0 auto;padding:14px 14px 60px;display:flex;flex-direction:column;gap:14px}
-    .sh{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--cdim);letter-spacing:.25em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:10px}
-    .sh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
-    .panel{background:var(--p1);border:1px solid var(--bd);border-radius:6px;position:relative;overflow:hidden}
-    .panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cdim),transparent);opacity:.5}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative;overflow:hidden}
+.card h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2 .sub{margin-left:auto;color:var(--muted);letter-spacing:.04em;text-transform:none;font-weight:500;font-size:12px}
 
-    /* INSTRUMENTS PRIMAIRES */
-    .inst-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .inst{background:var(--p1);border:1px solid var(--bd);border-radius:8px;padding:16px 12px;text-align:center;position:relative;overflow:hidden}
-    .inst::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ac,var(--cyan));opacity:.8}
-    .inst-ic{font-size:16px;margin-bottom:5px;opacity:.8}
-    .inst-lb{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin-bottom:6px}
-    .inst-vl{font-family:'Orbitron',monospace;font-size:44px;font-weight:900;color:var(--white);line-height:1}
-    .inst-un{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.08em}
-    .inst-sub{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);margin-top:3px}
-    .inst-sog{--ac:var(--green)}
-    .inst-cog{--ac:var(--cyan)}
-    .inst-hdg{--ac:var(--blue)}
-    .inst-dep{--ac:#4db8ff}
+/* Veille collision */
+.watch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-btn{border:2px solid var(--line2);border-radius:12px;padding:14px;background:rgba(0,0,0,.2);color:var(--muted);text-align:left;display:flex;align-items:center;gap:12px;transition:.2s}
+.mode-btn .ic{font-size:26px}
+.mode-btn b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:22px;letter-spacing:.08em}
+.mode-btn small{font-size:12px}
+.mode-btn.active.nav{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--green)}
+.mode-btn.active.port{border-color:var(--gold);background:rgba(217,171,58,.1);color:var(--gold)}
+.watch-info{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
-    /* VENT */
-    .wind-row{display:grid;grid-template-columns:200px 1fr;gap:12px}
-    .cw{position:relative;width:190px;height:190px}
-    .cc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-    .wind-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center}
-    .wc{background:rgba(0,0,0,.3);border:1px solid var(--bd);border-radius:5px;padding:12px;text-align:center}
-    .wc-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:5px}
-    .wc-v{font-family:'Orbitron',monospace;font-size:30px;font-weight:700;color:var(--cyan);line-height:1}
-    .wc-u{font-size:10px;color:var(--muted);margin-top:3px}
-    .wc-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text);margin-top:3px}
+/* Instruments */
+.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;position:relative}
+.tile .lb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tile .vl{font-size:52px;line-height:1;color:var(--sand);margin-top:6px}
+.tile .un{font-size:12px;color:var(--muted);margin-left:4px;font-family:'Barlow',sans-serif;font-weight:500}
+.tile .sb{font-size:13px;color:var(--text);margin-top:2px;min-height:17px}
+.tile.accent::after{content:'';position:absolute;left:12px;right:12px;top:0;height:2px;border-radius:2px;background:var(--ac,var(--gold));opacity:.9}
+.tile.alarm{border-color:var(--red);background:rgba(255,90,110,.12);animation:pulse 1.2s infinite}
+.tile.alarm .vl{color:var(--red)}
+.tile.warn{border-color:var(--orange)}
+.tile.warn .vl{color:var(--orange)}
+@keyframes pulse{50%{background:rgba(255,90,110,.28)}}
 
-    /* PILOTE */
-    .ap-panel{background:linear-gradient(135deg,#080f1a,#0a1a10,#080f1a);border:1px solid #203820;border-left:3px solid var(--green);border-radius:8px;padding:16px}
-    .ap-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
-    .ap-badge{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;padding:6px 14px;border-radius:4px;letter-spacing:.1em}
-    .ap-standby{background:rgba(90,133,168,.15);border:1px solid rgba(90,133,168,.4);color:var(--muted)}
-    .ap-auto{background:rgba(0,255,153,.1);border:1px solid rgba(0,255,153,.5);color:var(--green);animation:blink 2s infinite}
-    .ap-wind{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.5);color:var(--cyan);animation:blink 2s infinite}
-    .ap-target-wrap{text-align:right}
-    .ap-target-lb{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:3px}
-    .ap-target-vl{font-family:'Orbitron',monospace;font-size:28px;font-weight:700;color:var(--white)}
+/* Vent */
+.wind{display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:center}
+.cmp{position:relative;width:230px;height:230px;margin:0 auto}
+.cmp canvas{width:230px;height:230px}
+.cmp .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.cmp .c .big{font-size:60px;line-height:.9;color:var(--sand)}
+.cmp .c small{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.bf{margin-top:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--text)}
+.wstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ws{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:10px}
+.ws .lb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ws .vl{font-size:30px;color:var(--sand);line-height:1.1}
+.ws .sb{font-size:12px;color:var(--muted)}
+.chart{margin-top:12px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.chart canvas{width:100%;height:110px;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 
-    /* Boutons principaux */
-    .ap-main-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-    .ap-btn{padding:15px;font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:.1em;cursor:pointer;border-radius:6px;border:2px solid;transition:all .2s;text-align:center}
-    .ap-btn-engage{border-color:rgba(0,255,153,.6);background:rgba(0,255,153,.1);color:var(--green)}
-    .ap-btn-engage:hover{background:rgba(0,255,153,.2);border-color:var(--green)}
-    .ap-btn-standby{border-color:rgba(255,59,96,.5);background:rgba(255,59,96,.08);color:var(--red)}
-    .ap-btn-standby:hover{background:rgba(255,59,96,.18);border-color:var(--red)}
+/* Prévisions */
+.fc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#28507f transparent}
+.fch{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.fch .h{font-size:12px;color:var(--muted);font-weight:600}
+.fch .w{font-size:13px;margin:2px 0}
+.fch .k{font-size:26px;line-height:1}
+.fch .g{font-size:12px;color:var(--muted)}
+.fch .ar{display:inline-block;font-size:16px;color:var(--blue)}
 
-    /* Ajustements */
-    .ap-adj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-    .ap-adj-btn{padding:13px 6px;font-family:'Orbitron',monospace;font-size:17px;font-weight:700;cursor:pointer;border-radius:6px;border:1px solid var(--bd);background:rgba(0,0,0,.3);color:var(--text);transition:all .2s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-    .ap-adj-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08)}
-    .ap-adj-btn span{font-size:10px;color:var(--muted);font-family:'Share Tech Mono',monospace;font-weight:400}
-    .ap-adj-btn.port{border-color:rgba(255,130,0,.25);color:var(--orange)}
-    .ap-adj-btn.stbd{border-color:rgba(0,255,153,.25);color:var(--green)}
+/* Mouillage */
+.anc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--text);border-radius:10px;padding:11px 16px;font-weight:700;letter-spacing:.04em}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.btn.red{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.4}
+.rad{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.rad input{width:70px;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:8px;color:var(--sand);padding:9px;font:600 16px 'Barlow Condensed',sans-serif;text-align:center}
+.anc-st{flex-basis:100%;font-size:14px;color:var(--muted)}
+.anc-st b{color:var(--sand)}
 
-    /* Modes */
-    .ap-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-    .ap-mode-btn{padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer;border-radius:4px;border:1px solid var(--bd);background:transparent;color:var(--muted);transition:all .2s}
-    .ap-mode-btn:hover{border-color:var(--bdhi);color:var(--text)}
-    .ap-mode-btn.on{background:rgba(0,255,153,.1);border-color:rgba(0,255,153,.5);color:var(--green)}
+.foot{text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.foot a{color:var(--gold)}
+.muted{color:var(--muted)}
 
-    /* Log */
-    .ap-log{background:rgba(0,0,0,.3);border:1px solid var(--bd);border-radius:4px;padding:8px 12px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);margin-top:10px;min-height:30px}
+.c-green{color:var(--green)!important}.c-lime{color:#a6e35a!important}.c-yellow{color:var(--yellow)!important}.c-orange{color:var(--orange)!important}.c-red{color:var(--red)!important}
 
-    /* Alerte */
-    .info-box{background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.2);border-radius:4px;padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);line-height:1.8;margin-top:10px}
-
-    .bf-0,.bf-1,.bf-2{color:var(--green)!important}
-    .bf-3,.bf-4{color:#99ff55!important}
-    .bf-5,.bf-6{color:var(--yellow)!important}
-    .bf-7,.bf-8{color:var(--orange)!important}
-    .bf-9,.bf-10,.bf-11,.bf-12{color:var(--red)!important}
-
-    @media(max-width:800px){
-      .inst-grid{grid-template-columns:repeat(2,1fr)}
-      .wind-row{grid-template-columns:1fr}
-      .wind-stats{grid-template-columns:repeat(2,1fr)}
-      .cw{width:160px;height:160px}
-    }
-    @media(max-width:480px){
-      .inst-vl{font-size:34px}
-      .ap-adj-btn{font-size:15px;padding:11px 4px}
-      .ap-btn{font-size:13px;padding:13px}
-    }
-  </style>
+@media(max-width:820px){
+  .wind{grid-template-columns:1fr}
+  .wstats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+  .inst{grid-template-columns:repeat(2,1fr)}
+  .tile .vl{font-size:44px}
+  .wstats{grid-template-columns:repeat(2,1fr)}
+  .watch{grid-template-columns:1fr}
+  .logo small{display:none}
+}
+</style>
 </head>
 <body>
 
 <header class="hdr">
-  <div>
-    <div class="brand">🧭 NAVIGATION</div>
-    <div class="brand-sub">Marannah · Voiles Filantes</div>
+  <div class="logo">
+    <div class="logo-mark">🧭</div>
+    <div><b>MARANNAH</b><small>Navigation · Voiles Filantes</small></div>
   </div>
-  <div class="hdr-right">
-    <a href="https://voilesfilantes.github.io/station-voilesfilantes/" class="back-btn">⚓ Station</a>
-    <div class="dot" id="dotMain"></div>
-  </div>
+  <span class="pill" id="linkPill" title="Connexion au bateau via Internet"><span class="dot" id="linkDot"></span><span id="linkTxt">Connexion…</span></span>
+  <button class="ibtn" id="btnWake" title="Garder l'écran allumé" onclick="toggleWake()">☀</button>
+  <button class="ibtn" id="btnNight" title="Mode nuit (rouge)" onclick="toggleNight()">🌙</button>
+  <a class="ibtn" href="https://voilesfilantes.github.io/station-voilesfilantes/" title="Station">⚓</a>
 </header>
 
-<!-- MQTT STATUS BAR -->
-<div class="mqtt-bar">
-  <div class="badge"><div class="bdot" id="mqttDot"></div><span id="mqttStatus" style="color:var(--muted)">Non connecté — cliquer Connecter</span></div>
-  <button class="btn-sm" onclick="connectMQTT()" id="btnConnect">⚡ Connecter</button>
-</div>
+<div id="coll"><b>⚠ COLLISION</b><span id="collTxt">—</span><button onclick="hideColl()">Masquer</button></div>
 
-<div class="main">
+<main class="wrap">
+
+  <!-- VEILLE -->
+  <section class="card">
+    <h2>🛟 Veille collision AIS <span class="sub" id="watchSub">en attente du bord…</span></h2>
+    <div class="watch">
+      <button class="mode-btn nav" id="mNav" onclick="setMode('nav')"><span class="ic">⛵</span><span><b>NAV</b><small>Bandeau + buzzer si un navire approche</small></span></button>
+      <button class="mode-btn port" id="mPort" onclick="setMode('port')"><span class="ic">⚓</span><span><b>PORT</b><small>Alerte coupée à quai</small></span></button>
+      <div class="watch-info" id="lastColl">Aucune alerte récente.</div>
+    </div>
+  </section>
 
   <!-- INSTRUMENTS -->
-  <div>
-    <div class="sh">📡 Instruments</div>
-    <div class="inst-grid">
-      <div class="inst inst-sog">
-        <div class="inst-ic">🚤</div>
-        <div class="inst-lb">Vitesse SOG</div>
-        <div class="inst-vl" id="nav-sog">—</div>
-        <div class="inst-un">NŒUDS</div>
-      </div>
-      <div class="inst inst-cog">
-        <div class="inst-ic">🧭</div>
-        <div class="inst-lb">Cap fond COG</div>
-        <div class="inst-vl" id="nav-cog">—</div>
-        <div class="inst-un">DEGRÉS</div>
-        <div class="inst-sub" id="nav-cog-card">—</div>
-      </div>
-      <div class="inst inst-hdg">
-        <div class="inst-ic">⬆️</div>
-        <div class="inst-lb">Cap compas HDG</div>
-        <div class="inst-vl" id="nav-hdg">—</div>
-        <div class="inst-un">DEGRÉS</div>
-        <div class="inst-sub" id="nav-hdg-card">—</div>
-      </div>
-      <div class="inst inst-dep">
-        <div class="inst-ic">⚓</div>
-        <div class="inst-lb">Profondeur</div>
-        <div class="inst-vl" id="nav-dep">—</div>
-        <div class="inst-un">MÈTRES</div>
-      </div>
+  <section class="card">
+    <h2>📡 Instruments <span class="sub" id="ageTxt">—</span></h2>
+    <div class="inst">
+      <div class="tile accent" style="--ac:var(--green)"><div class="lb">Vitesse fond · SOG</div><div><span class="vl num" id="sog">—</span><span class="un">nds</span></div><div class="sb" id="stwSb">Surface —</div></div>
+      <div class="tile accent" style="--ac:var(--blue)"><div class="lb">Route fond · COG</div><div><span class="vl num" id="cog">—</span><span class="un">°</span></div><div class="sb" id="cogC">—</div></div>
+      <div class="tile accent" style="--ac:var(--gold)"><div class="lb">Cap compas · HDG</div><div><span class="vl num" id="hdg">—</span><span class="un">°</span></div><div class="sb" id="hdgC">—</div></div>
+      <div class="tile accent" id="depTile" style="--ac:#4fc3f7"><div class="lb">Profondeur sonde</div><div><span class="vl num" id="dep">—</span><span class="un">m</span></div><div class="sb" id="depSb">Alarme &lt; 2 m</div></div>
+      <div class="tile accent" style="--ac:#9aa9ff"><div class="lb">Dérive COG − HDG</div><div><span class="vl num" id="drift">—</span><span class="un">°</span></div><div class="sb" id="driftSb">—</div></div>
+      <div class="tile accent" style="--ac:var(--orange)"><div class="lb">Position</div><div class="num" style="font-size:24px;line-height:1.15;margin-top:8px;color:var(--sand)" id="pos">—</div><div class="sb muted" id="posAge">—</div></div>
     </div>
-  </div>
+  </section>
 
   <!-- VENT -->
-  <div>
-    <div class="sh">💨 Vent</div>
-    <div class="panel" style="padding:16px">
-      <div class="wind-row">
-        <!-- Compas vent -->
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:700">Vent apparent</div>
-          <div class="cw">
-            <canvas id="compassNav" width="190" height="190"></canvas>
-            <div class="cc">
-              <div style="font-family:'Orbitron',monospace;font-size:50px;font-weight:900;color:var(--white);line-height:1" id="nav-aws">—</div>
-              <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;margin-top:3px">NŒUDS</div>
-              <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.2);border-radius:3px;padding:3px 8px;margin-top:4px" id="nav-bf">— BF</div>
-            </div>
-          </div>
-          <div style="font-size:12px;color:var(--muted)">Dir. <span style="font-family:'Orbitron',monospace;font-size:17px;color:var(--cyan)" id="nav-awd-card">—</span> <span style="font-family:'Share Tech Mono',monospace;font-size:11px" id="nav-awd-deg">—</span></div>
+  <section class="card">
+    <h2>💨 Vent <span class="sub">flèche = vent apparent, étrave en haut</span></h2>
+    <div class="wind">
+      <div class="cmp">
+        <canvas id="cmp" width="460" height="460"></canvas>
+        <div class="c"><span class="big num" id="aws">—</span><small>NŒUDS APP.</small><span class="bf" id="bf">— Bf</span></div>
+      </div>
+      <div>
+        <div class="wstats">
+          <div class="ws"><div class="lb">Vent réel TWS</div><div class="vl num" id="tws">—</div><div class="sb">nœuds</div></div>
+          <div class="ws"><div class="lb">Direction réelle</div><div class="vl num" id="twd">—</div><div class="sb" id="twdDeg">—</div></div>
+          <div class="ws"><div class="lb">Angle apparent</div><div class="vl num" id="awa">—</div><div class="sb" id="awaSide">—</div></div>
+          <div class="ws"><div class="lb">Max 24 h</div><div class="vl num" style="color:var(--gold2)" id="max24">—</div><div class="sb" id="max24t">—</div></div>
+          <div class="ws"><div class="lb">Moy. 10 min</div><div class="vl num" id="avg10">—</div><div class="sb">nœuds (app.)</div></div>
+          <div class="ws"><div class="lb">Rafale 10 min</div><div class="vl num" id="gst10">—</div><div class="sb">nœuds (app.)</div></div>
         </div>
-        <!-- Stats vent -->
-        <div class="wind-stats">
-          <div class="wc">
-            <div class="wc-l">Vent réel TWS</div>
-            <div class="wc-v" id="nav-tws">—</div>
-            <div class="wc-u">kt</div>
-          </div>
-          <div class="wc">
-            <div class="wc-l">Dir. vent réel</div>
-            <div class="wc-v" style="font-size:22px" id="nav-twd">—</div>
-            <div class="wc-sub" id="nav-twd-deg">—</div>
-          </div>
-          <div class="wc">
-            <div class="wc-l">Angle au vent</div>
-            <div class="wc-v" style="color:var(--green)" id="nav-awa">—</div>
-            <div class="wc-u">degrés</div>
-          </div>
-          <div class="wc" style="border-color:rgba(255,190,51,.25)">
-            <div class="wc-l">Max 24h</div>
-            <div class="wc-v" style="color:var(--gold);font-size:24px" id="nav-max">—</div>
-            <div class="wc-sub" id="nav-max-time">—</div>
-          </div>
-          <div class="wc">
-            <div class="wc-l">Dérive COG-HDG</div>
-            <div class="wc-v" style="color:var(--blue);font-size:24px" id="nav-drift">—</div>
-            <div class="wc-u">degrés</div>
-          </div>
-          <div class="wc">
-            <div class="wc-l">MAJ Signal K</div>
-            <div class="wc-v" style="font-size:16px" id="nav-age">—</div>
-            <div class="wc-sub">live</div>
-          </div>
+        <div class="chart">
+          <div class="legend"><span><i style="background:var(--gold2)"></i>Apparent</span><span><i style="background:var(--blue)"></i>Réel</span><span style="margin-left:auto">30 dernières minutes</span></div>
+          <canvas id="wchart" height="110"></canvas>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- PILOTE AUTOMATIQUE -->
-  <div>
-    <div class="sh">🤖 Pilote automatique · SeaTalk → Signal K</div>
-    <div class="ap-panel">
+  <!-- PRÉVISIONS -->
+  <section class="card">
+    <h2>🌬 Prévision vent · 8 h <span class="sub" id="fcSub">à la position du bateau</span></h2>
+    <div class="fc" id="fc"><div class="muted">En attente de la position…</div></div>
+  </section>
 
-      <div class="ap-header">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div class="bdot" id="apDot"></div>
-          <div class="ap-badge ap-standby" id="apBadge">STANDBY</div>
-          <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted)" id="apMode">Mode : —</div>
-        </div>
-        <div class="ap-target-wrap">
-          <div class="ap-target-lb">Cap cible</div>
-          <div class="ap-target-vl"><span id="apTarget">—</span>°</div>
-        </div>
-      </div>
-
-      <!-- Engage / Standby -->
-      <div class="ap-main-btns">
-        <button class="ap-btn ap-btn-engage" onclick="apCmd('auto')">✅ AUTO</button>
-        <button class="ap-btn ap-btn-standby" onclick="apCmd('standby')">⛔ STANDBY</button>
-      </div>
-
-      <!-- +/- cap -->
-      <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin-bottom:8px">Ajustement cap</div>
-      <div class="ap-adj">
-        <button class="ap-adj-btn port" onclick="apCmd('port10')">◀◀<span>10° bâb.</span></button>
-        <button class="ap-adj-btn port" onclick="apCmd('port1')">◀<span>1° bâb.</span></button>
-        <button class="ap-adj-btn stbd" onclick="apCmd('stbd1')">▶<span>1° tri.</span></button>
-        <button class="ap-adj-btn stbd" onclick="apCmd('stbd10')">▶▶<span>10° tri.</span></button>
-      </div>
-
-      <!-- Modes -->
-      <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin-bottom:8px">Mode</div>
-      <div class="ap-modes">
-        <button class="ap-mode-btn on" id="apMode-auto" onclick="apSetMode('auto')">🧭 Cap magnétique</button>
-        <button class="ap-mode-btn" id="apMode-wind" onclick="apSetMode('wind')">💨 Vent</button>
-        <button class="ap-mode-btn" id="apMode-track" onclick="apSetMode('track')">📍 Route (Track)</button>
-      </div>
-
-      <div class="ap-log" id="apLog">En attente…</div>
-
-      <div class="info-box">
-        💡 Commandes : <b>Station → MQTT → Node-RED → Signal K → SeaTalk → Pilote</b><br>
-        ◀ = Bâbord (gauche) &nbsp;|&nbsp; ▶ = Tribord (droite)
-      </div>
+  <!-- MOUILLAGE -->
+  <section class="card">
+    <h2>⚓ Mouillage <span class="sub">relié à KIP et Node-RED</span></h2>
+    <div class="anc">
+      <button class="btn gold" id="bDrop" onclick="dropAnchor()">⚓ Mouiller ici</button>
+      <button class="btn red" id="bLift" onclick="liftAnchor()" style="display:none">✕ Lever l'ancre</button>
+      <label class="rad">Rayon <input type="number" id="radius" value="50" min="10" max="300" step="5"> m</label>
+      <div class="anc-st" id="ancSt">Pas d'ancre mouillée.</div>
     </div>
-  </div>
+  </section>
 
-</div>
+  <p class="foot">Cette page passe par Internet (4G / Wi-Fi du bord → MQTT).<br>Sans réseau : <b>KIP</b> ou <b>OpenCPN</b> sur l'écran de nav restent autonomes.<br><a href="#" onclick="resetKey();return false">Changer la clé de commande</a></p>
+</main>
 
 <script>
-/* ════ CONFIG ════ */
-var MQTT_TOPIC = 'voilesfilantes/vent';
-var MQTT_HOST  = 'broker.hivemq.com';
+/* ═════ CONFIG ═════ */
+var HOST='broker.hivemq.com';
+var TOPICS=['voilesfilantes/vent','voilesfilantes/vent/#','voilesfilantes/gps','voilesfilantes/ancre/status','voilesfilantes/collision','voilesfilantes/collision/mode'];
+var DEPTH_ALARM=2, DEPTH_WARN=3, STALE_MS=90000;
 
-/* ════ STATE ════ */
-var mqttClient=null, mqttLoaded=false;
-var mqttWS=null, mqttAWD=null, navHdg=null, navCog=null;
+/* ═════ ÉTAT ═════ */
+var mqttClient=null, lastData=0, LAT=null, LON=null, hdg=null, cog=null, awsV=null, awaV=null, twsV=null;
+var collMode=null, collHidden=false, collLast=0, anchor=null, fcLoadedAt=0;
+var hist=[]; try{hist=JSON.parse(sessionStorage.getItem('vf_whist')||'[]');}catch(e){}
 
-/* ════ INIT ════ */
-window.onload = function(){
-  // Auto-connect
-  connectMQTT();
-};
-
-/* ════ MQTT ════ */
-function loadMQTTThen(cb){
-  if(mqttLoaded&&window.mqtt){cb();return;}
-  var sc=document.createElement('script');
-  sc.src='https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js';
-  sc.onload=function(){mqttLoaded=true;cb();};
-  sc.onerror=function(){setDot('mqttDot','err');T('mqttStatus','⚠ mqtt.js indisponible');};
-  document.head.appendChild(sc);
+/* ═════ MQTT ═════ */
+function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){link('err','mqtt.js indisponible');};document.head.appendChild(s);}
+function connect(){
+  link('warn','Connexion…');
+  mqttClient=mqtt.connect('wss://'+HOST+':8884/mqtt',{clientId:'nav_'+Math.random().toString(16).slice(2,8),clean:true,connectTimeout:12000,reconnectPeriod:6000,keepalive:60});
+  mqttClient.on('connect',function(){TOPICS.forEach(function(t){mqttClient.subscribe(t);});link('warn','En attente du bord');});
+  mqttClient.on('reconnect',function(){link('warn','Reconnexion…');});
+  mqttClient.on('close',function(){link('err','Hors ligne');});
+  mqttClient.on('message',onMsg);
 }
+function link(s,t){$('linkDot').className='dot '+s;$('linkTxt').textContent=t;}
 
-function connectMQTT(){
-  setDot('mqttDot','warn');T('mqttStatus','Connexion…');
-  loadMQTTThen(doConnect);
-}
-
-function doConnect(){
-  if(mqttClient){mqttClient.end(true);mqttClient=null;}
-  try{
-    mqttClient=window.mqtt.connect('wss://'+MQTT_HOST+':8884/mqtt',{
-      clientId:'nav_'+Math.random().toString(16).slice(2,8),
-      clean:true,connectTimeout:12000,reconnectPeriod:8000,keepalive:60
-    });
-  }catch(e){setDot('mqttDot','err');T('mqttStatus','⚠ '+e.message);return;}
-
-  mqttClient.on('connect',function(){
-    setDot('mqttDot','live');T('mqttStatus','Connecté · '+MQTT_HOST);
-    document.getElementById('dotMain').className='dot live';
-    document.getElementById('btnConnect').textContent='✓ Connecté';
-    // Souscrire à tous les topics
-    mqttClient.subscribe(MQTT_TOPIC);
-    mqttClient.subscribe(MQTT_TOPIC+'/#');
-    mqttClient.subscribe('voilesfilantes/gps');
-    mqttClient.subscribe('voilesfilantes/vent/max');
-    mqttClient.subscribe('voilesfilantes/autopilot/status');
-  });
-
-  mqttClient.on('message',function(t,msg){
-    var str=msg.toString(),d=null;
-    var now=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    try{d=JSON.parse(str);}catch(e){}
-    if(!d)return;
-
-    // GPS / navigation
-    if(d.lat!==undefined&&d.lon!==undefined){
-      if(d.sog!=null)T('nav-sog',parseFloat(d.sog).toFixed(1));
-      if(d.cog!=null){
-        navCog=Math.round(d.cog);
-        T('nav-cog',navCog);T('nav-cog-card',card(navCog));
-        updateDrift();
-      }
-    }
-
-    // Vent
-    if(d.aws!==undefined){
-      mqttWS=parseFloat(d.aws);
-      var bf=beaufort(mqttWS);
-      T('nav-aws',mqttWS.toFixed(1));
-      document.getElementById('nav-aws').className='bf-'+bf;
-      T('nav-bf','BF '+bf);T('nav-age',now);
-      if(mqttAWD!==null)drawC(mqttAWD,mqttWS);
-    }
-    if(d.awd!==undefined){
-      mqttAWD=Math.round(parseFloat(d.awd));
-      T('nav-awd-card',card(mqttAWD));T('nav-awd-deg',mqttAWD+'°');T('nav-age',now);
-      T('nav-awa',mqttAWD>180?Math.round(360-mqttAWD):mqttAWD);
-      if(mqttWS!==null)drawC(mqttAWD,mqttWS);
-    }
-    if(d.tws!==undefined)T('nav-tws',parseFloat(d.tws).toFixed(1));
-    if(d.twd!==undefined){T('nav-twd',card(Math.round(d.twd)));T('nav-twd-deg',Math.round(d.twd)+'°');}
-    if(d.dep!==undefined&&d.dep!==null)T('nav-dep',parseFloat(d.dep).toFixed(1));
-    if(d.hdg!==undefined){navHdg=Math.round(d.hdg);T('nav-hdg',navHdg);T('nav-hdg-card',card(navHdg));updateDrift();}
-
-    // Max vent
-    if(d.max!==undefined){T('nav-max',parseFloat(d.max).toFixed(1));if(d.time)T('nav-max-time','à '+d.time);}
-
-    // Statut pilote
-    if(t==='voilesfilantes/autopilot/status') updateAP(d);
-  });
-
-  mqttClient.on('error',function(e){setDot('mqttDot','err');T('mqttStatus','⚠ '+e.message.slice(0,50));});
-  mqttClient.on('reconnect',function(){setDot('mqttDot','warn');T('mqttStatus','Reconnexion…');});
-  mqttClient.on('close',function(){setDot('mqttDot','err');T('mqttStatus','Déconnecté — RPi allumé ?');document.getElementById('dotMain').className='dot err';document.getElementById('btnConnect').textContent='⚡ Connecter';});
-}
-
-function updateDrift(){
-  if(navCog!==null&&navHdg!==null){
-    var drift=((navCog-navHdg+540)%360)-180;
-    T('nav-drift',(drift>0?'+':'')+drift);
+function onMsg(topic,buf){
+  var d;try{d=JSON.parse(buf.toString());}catch(e){return;}
+  if(topic==='voilesfilantes/collision/mode'){collMode=d.mode;renderMode();if(collMode!=='nav')hideColl(true);return;}
+  if(topic==='voilesfilantes/collision'){onColl(d);return;}
+  if(topic==='voilesfilantes/ancre/status'){onAnchor(d);return;}
+  if(d.max!==undefined){$('max24').textContent=(+d.max).toFixed(1);$('max24t').textContent=d.time?'à '+d.time:'—';return;}
+  lastData=Date.now();
+  if(d.lat!=null&&d.lon!=null){
+    LAT=+d.lat;LON=+d.lon;
+    $('pos').innerHTML=fmtLat(LAT)+'<br>'+fmtLon(LON);
+    if(Date.now()-fcLoadedAt>30*60000)loadForecast();
+    updAnchorDist();
   }
+  if(d.sog!=null){sogV=+d.sog;$('sog').textContent=sogV.toFixed(1);drift();}
+  if(d.stw!=null)$('stwSb').textContent='Surface '+(+d.stw).toFixed(1)+' nds';
+  if(d.cog!=null){cog=Math.round(d.cog);$('cog').textContent=pad3(cog);$('cogC').textContent=card(cog);drift();}
+  if(d.hdg!=null){hdg=Math.round(d.hdg);$('hdg').textContent=pad3(hdg);$('hdgC').textContent=card(hdg)+' · magnétique';drift();}
+  if(d.dep!=null)depth(+d.dep);
+  if(d.aws!=null){awsV=+d.aws;var bf=beaufort(awsV);$('aws').textContent=awsV.toFixed(1);$('aws').className='big num '+wcol(awsV);$('bf').textContent='Force '+bf+' Bf';}
+  if(d.awd!=null){var a=((+d.awd)%360+360)%360;awaV=a;var side=a>180?'bâbord':'tribord',ang=Math.round(a>180?360-a:a);$('awa').textContent=ang+'°';$('awaSide').textContent=ang<2?'—':side+(ang<60?' · près':ang<110?' · travers':ang<150?' · largue':' · arrière');}
+  if(d.tws!=null){twsV=+d.tws;$('tws').textContent=twsV.toFixed(1);$('tws').className='vl num '+wcol(twsV);}
+  if(d.twd!=null){var t=Math.round(d.twd);$('twd').textContent=card(t);$('twdDeg').textContent=t+'° (vient du)';}
+  if(d.aws!=null||d.tws!=null)pushHist();
+  drawCompass();
+  link('ok','Bord en ligne');
 }
 
-/* ════ COMMANDES SIGNÉES (clé de bord, vérifiée par Node-RED) ════ */
+/* ═════ INSTRUMENTS ═════ */
+var sogV=null;
+function drift(){if(cog==null||hdg==null)return;if(sogV!=null&&sogV<1){$('drift').textContent='—';$('driftSb').textContent='à l\'arrêt (COG non significatif)';return;}var x=((cog-hdg+540)%360)-180;$('drift').textContent=(x>0?'+':'')+x;$('driftSb').textContent=Math.abs(x)<3?'négligeable':(x>0?'vers tribord':'vers bâbord')+' (inclut déclinaison)';}
+function depth(v){
+  $('dep').textContent=v<10?v.toFixed(1):Math.round(v);
+  var t=$('depTile');t.classList.remove('alarm','warn');
+  if(v<DEPTH_ALARM){t.classList.add('alarm');$('depSb').textContent='⚠ HAUT-FOND · < '+DEPTH_ALARM+' m sous sonde';}
+  else if(v<DEPTH_WARN){t.classList.add('warn');$('depSb').textContent='Attention · < '+DEPTH_WARN+' m';}
+  else $('depSb').textContent='Alarme < '+DEPTH_ALARM+' m sous sonde';
+}
+setInterval(function(){
+  if(!lastData){return;}
+  var s=Math.round((Date.now()-lastData)/1000);
+  $('ageTxt').textContent=s<5?'en direct':'il y a '+(s<120?s+' s':Math.round(s/60)+' min');
+  $('posAge').textContent=s<5?'temps réel':'MAJ il y a '+(s<120?s+' s':Math.round(s/60)+' min');
+  if(s*1000>STALE_MS)link('err','Bord muet depuis '+Math.round(s/60)+' min');
+},1000);
+
+/* ═════ VENT : historique + graphe ═════ */
+function pushHist(){
+  var now=Date.now(),l=hist[hist.length-1];
+  if(l&&now-l.t<5000)return;
+  hist.push({t:now,a:awsV,w:twsV});
+  hist=hist.filter(function(p){return now-p.t<30*60000;});
+  try{sessionStorage.setItem('vf_whist',JSON.stringify(hist));}catch(e){}
+  var h10=hist.filter(function(p){return now-p.t<10*60000&&p.a!=null;}).map(function(p){return p.a;});
+  if(h10.length){$('avg10').textContent=(h10.reduce(function(s,x){return s+x;},0)/h10.length).toFixed(1);$('gst10').textContent=Math.max.apply(null,h10).toFixed(1);}
+  drawChart();
+}
+function drawChart(){
+  var cv=$('wchart'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=110;
+  cv.width=W*dpr;cv.height=H*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,W,H);
+  var now=Date.now(),t0=now-30*60000;
+  var vals=[];hist.forEach(function(p){if(p.a!=null)vals.push(p.a);if(p.w!=null)vals.push(p.w);});
+  var mx=Math.max(10,Math.ceil((Math.max.apply(null,vals.concat([0]))+2)/5)*5);
+  c.strokeStyle='rgba(127,151,180,.18)';c.fillStyle='#7f97b4';c.font='11px Barlow';c.lineWidth=1;
+  for(var k=0;k<=mx;k+=mx>20?10:5){var y=H-14-(k/mx)*(H-22);c.beginPath();c.moveTo(24,y);c.lineTo(W,y);c.stroke();c.fillText(k,2,y+4);}
+  [30,20,10,0].forEach(function(m){var x=24+(W-24)*(1-m/30);c.fillText(m?'-'+m+'′':'now',Math.min(x-8,W-24),H-1);});
+  function line(key,col){c.beginPath();var st=false;hist.forEach(function(p){if(p[key]==null)return;var x=24+(W-24)*(p.t-t0)/(30*60000),y=H-14-(p[key]/mx)*(H-22);if(!st){c.moveTo(x,y);st=true;}else c.lineTo(x,y);});c.strokeStyle=col;c.lineWidth=2;c.lineJoin='round';c.stroke();}
+  line('w','#5ab0ff');line('a','#f0c75e');
+}
+
+/* ═════ COMPAS (relatif à l'étrave) ═════ */
+function drawCompass(){
+  var cv=$('cmp'),c=cv.getContext('2d'),S=cv.width,cx=S/2,cy=S/2,R=S/2-20;
+  c.clearRect(0,0,S,S);
+  // secteurs près serré
+  c.lineWidth=16;
+  c.beginPath();c.arc(cx,cy,R-8,(-90-60)*Math.PI/180,(-90-20)*Math.PI/180);c.strokeStyle='rgba(255,90,110,.55)';c.stroke();
+  c.beginPath();c.arc(cx,cy,R-8,(-90+20)*Math.PI/180,(-90+60)*Math.PI/180);c.strokeStyle='rgba(61,220,151,.55)';c.stroke();
+  c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.strokeStyle='#28507f';c.lineWidth=2;c.stroke();
+  for(var i=0;i<360;i+=10){var r=(i-90)*Math.PI/180,L=i%30===0?18:9;c.beginPath();c.moveTo(cx+R*Math.cos(r),cy+R*Math.sin(r));c.lineTo(cx+(R-L)*Math.cos(r),cy+(R-L)*Math.sin(r));c.strokeStyle=i%30===0?'#7f97b4':'#28507f';c.lineWidth=i%30===0?3:1.5;c.stroke();}
+  c.fillStyle='#7f97b4';c.font='600 22px Barlow Condensed';c.textAlign='center';c.textBaseline='middle';
+  [30,60,90,120,150].forEach(function(a){[a,-a].forEach(function(b){var r=(b-90)*Math.PI/180;c.fillText(Math.abs(b),cx+(R-38)*Math.cos(r),cy+(R-38)*Math.sin(r));});});
+  // bateau
+  c.save();c.translate(cx,cy);c.beginPath();c.moveTo(0,-62);c.bezierCurveTo(26,-30,24,40,16,56);c.lineTo(-16,56);c.bezierCurveTo(-24,40,-26,-30,0,-62);c.fillStyle='rgba(243,234,211,.06)';c.fill();c.strokeStyle='rgba(243,234,211,.25)';c.lineWidth=2;c.stroke();c.restore();
+  if(awaV==null)return;
+  var col=awsV==null?'#f0c75e':colHex(awsV);
+  c.save();c.translate(cx,cy);c.rotate(awaV*Math.PI/180);
+  c.shadowColor=col;c.shadowBlur=18;c.fillStyle=col;
+  c.beginPath();c.moveTo(0,-R+96);c.lineTo(-18,-R+54);c.lineTo(-5,-R+60);c.lineTo(-5,-R+4);c.lineTo(5,-R+4);c.lineTo(5,-R+60);c.lineTo(18,-R+54);c.closePath();c.fill();
+  c.restore();
+}
+
+/* ═════ PRÉVISION ═════ */
+function loadForecast(){
+  if(LAT==null)return;fcLoadedAt=Date.now();
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+LAT.toFixed(3)+'&longitude='+LON.toFixed(3)+'&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code&wind_speed_unit=kn&timezone=auto&forecast_hours=9')
+  .then(function(r){return r.json();}).then(function(j){
+    var h=j.hourly,html='';
+    for(var i=0;i<h.time.length&&i<9;i++){
+      var ws=Math.round(h.wind_speed_10m[i]),wg=Math.round(h.wind_gusts_10m[i]),wd=h.wind_direction_10m[i];
+      html+='<div class="fch"><div class="h">'+(i===0?'Mainten.':h.time[i].slice(11,13)+' h')+'</div><div class="w">'+wx(h.weather_code[i])+'</div><div class="k num '+wcol(ws)+'">'+ws+'</div><div class="g">raf. <b class="'+wcol(wg)+'">'+wg+'</b></div><div><span class="ar" style="transform:rotate('+(wd+180)+'deg)">↑</span> <span class="g">'+card(wd)+'</span></div></div>';
+    }
+    $('fc').innerHTML=html;$('fcSub').textContent='Open-Meteo · MAJ '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  }).catch(function(){$('fc').innerHTML='<div class="muted">Prévision indisponible (réseau ?)</div>';});
+}
+
+/* ═════ COLLISION ═════ */
+function onColl(d){
+  if(d.active&&(!d.ts||Date.now()-d.ts<STALE_MS)){
+    collLast=Date.now();
+    var p=[];if(d.mmsi)p.push('MMSI '+d.mmsi);if(d.dist!=null)p.push(d.dist+' m');if(d.bearing!=null)p.push('relèv. '+d.bearing+'°');
+    p.push('CPA '+(d.cpa!=null?(d.cpa>=1852?(d.cpa/1852).toFixed(1)+' NM':d.cpa+' m'):'—'));
+    if(d.tcpa!=null){var m=Math.floor(Math.abs(d.tcpa)/60),s=Math.abs(d.tcpa)%60;p.push('TCPA '+(d.tcpa<0?'passé':m+' min '+(s<10?'0':'')+s+' s'));}
+    $('collTxt').textContent=p.join(' · ');
+    $('lastColl').innerHTML='⚠ <b style="color:var(--red)">Alerte '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</b> · '+p.join(' · ');
+    if(!collHidden)$('coll').style.display='flex';
+  }else hideColl(true);
+}
+function hideColl(reset){$('coll').style.display='none';collHidden=!reset;}
+setInterval(function(){if(collLast&&Date.now()-collLast>STALE_MS){collLast=0;hideColl(true);}},10000);
+function renderMode(){
+  $('mNav').classList.toggle('active',collMode==='nav');$('mPort').classList.toggle('active',collMode==='port');
+  $('watchSub').textContent=collMode==='nav'?'active':collMode==='port'?'coupée (port)':'—';
+}
+function setMode(m){
+  if(m===collMode)return;$('watchSub').textContent='envoi…';
+  signedPublish('voilesfilantes/collision/cmd',{mode:m}).then(function(ok){if(!ok)$('watchSub').textContent='non envoyé (clé ou réseau)';});
+}
+
+/* ═════ MOUILLAGE ═════ */
+function onAnchor(d){
+  if(d.active&&d.lat!=null){anchor={lat:+d.lat,lon:+d.lon,r:+d.radius||50};$('radius').value=anchor.r;$('bDrop').style.display='none';$('bLift').style.display='';updAnchorDist();}
+  else if(d.active===false){anchor=null;$('bDrop').style.display='';$('bLift').style.display='none';$('ancSt').textContent='Pas d\'ancre mouillée.';}
+}
+function updAnchorDist(){
+  if(!anchor){return;}
+  var txt='Ancre mouillée · rayon <b>'+anchor.r+' m</b>';
+  if(LAT!=null){var dd=Math.round(hav(anchor.lat,anchor.lon,LAT,LON));txt+=' · distance <b class="'+(dd>anchor.r?'c-red':dd>anchor.r*.8?'c-orange':'c-green')+'">'+dd+' m</b>';}
+  $('ancSt').innerHTML=txt;
+}
+function dropAnchor(){
+  if(LAT==null){$('ancSt').textContent='Position du bateau inconnue.';return;}
+  var r=Math.max(10,parseInt($('radius').value)||50);
+  if(!confirm('Mouiller ici avec un rayon de '+r+' m ?'))return;
+  signedPublish('voilesfilantes/ancre/cmd',{cmd:'mouiller',lat:LAT,lon:LON,radius:r}).then(function(ok){$('ancSt').textContent=ok?'Ordre envoyé…':'Non envoyé (clé ou réseau)';});
+}
+function liftAnchor(){
+  if(!confirm('Lever l\'ancre (désarmer l\'alarme) ?'))return;
+  signedPublish('voilesfilantes/ancre/cmd',{cmd:'lever'}).then(function(ok){$('ancSt').textContent=ok?'Ordre envoyé…':'Non envoyé (clé ou réseau)';});
+}
+
+/* ═════ COMMANDES SIGNÉES ═════ */
 if(location.hash==='#nouvelle-cle')localStorage.removeItem('vf_cmd_key');
+function resetKey(){localStorage.removeItem('vf_cmd_key');alert('Clé effacée : elle sera redemandée à la prochaine commande.');}
 function vfKey(){var k=localStorage.getItem('vf_cmd_key');if(!k){k=(prompt('Clé de commande Marannah (une seule fois sur cet appareil) :')||'').trim();if(k)localStorage.setItem('vf_cmd_key',k);}return k;}
-async function vfSignedPublish(topic,obj){
-var k=vfKey();if(!k||!mqttClient)return false;
-obj.ts=Date.now();var b=JSON.stringify(obj),enc=new TextEncoder();
-var ck=await crypto.subtle.importKey('raw',enc.encode(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-var sig=new Uint8Array(await crypto.subtle.sign('HMAC',ck,enc.encode(topic+'\n'+b)));
-var s=Array.from(sig).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
-mqttClient.publish(topic,JSON.stringify({b:b,s:s}));return true;}
-
-/* ════ PILOTE ════ */
-function apCmd(cmd){
-  if(!mqttClient){T('apLog','⚠ MQTT non connecté');return;}
-  vfSignedPublish('voilesfilantes/autopilot/cmd',{cmd:cmd});
-  var labels={'auto':'✅ Engagement AUTO','standby':'⛔ STANDBY','port1':'◀ -1° bâbord','port10':'◀◀ -10° bâbord','stbd1':'▶ +1° tribord','stbd10':'▶▶ +10° tribord'};
-  T('apLog',new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+(labels[cmd]||cmd)+' envoyé');
+async function signedPublish(topic,obj){
+  var k=vfKey();if(!k||!mqttClient||!mqttClient.connected)return false;
+  obj.ts=Date.now();var b=JSON.stringify(obj),enc=new TextEncoder();
+  var ck=await crypto.subtle.importKey('raw',enc.encode(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  var sig=new Uint8Array(await crypto.subtle.sign('HMAC',ck,enc.encode(topic+'\n'+b)));
+  mqttClient.publish(topic,JSON.stringify({b:b,s:Array.from(sig).map(function(x){return x.toString(16).padStart(2,'0');}).join('')}));return true;
 }
+var vfSignedPublish=signedPublish;
 
-function apSetMode(mode){
-  if(!mqttClient){T('apLog','⚠ MQTT non connecté');return;}
-  document.querySelectorAll('.ap-mode-btn').forEach(function(b){b.classList.remove('on');});
-  var el=document.getElementById('apMode-'+mode);if(el)el.classList.add('on');
-  vfSignedPublish('voilesfilantes/autopilot/cmd',{cmd:'mode',mode:mode});
-  var n={'auto':'Cap magnétique','wind':'Vent','track':'Route (Track)'};
-  T('apMode','Mode : '+(n[mode]||mode));
-  T('apLog',new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · Mode → '+(n[mode]||mode));
+/* ═════ ÉCRAN / NUIT ═════ */
+var wake=null;
+async function toggleWake(){
+  try{if(wake){await wake.release();wake=null;}else{wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',function(){wake=null;$('btnWake').classList.remove('on');});}
+  $('btnWake').classList.toggle('on',!!wake);}catch(e){alert('Non disponible sur ce navigateur');}
 }
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&$('btnWake').classList.contains('on')&&!wake)toggleWake();});
+function toggleNight(){var on=document.documentElement.classList.toggle('night');$('btnNight').classList.toggle('on',on);localStorage.setItem('vf_night',on?'1':'');}
+if(localStorage.getItem('vf_night')){document.documentElement.classList.add('night');$('btnNight').classList.add('on');}
 
-function updateAP(d){
-  var badge=document.getElementById('apBadge'),dot=document.getElementById('apDot');
-  if(d.state==='auto'||d.state==='Auto'){badge.textContent='AUTO';badge.className='ap-badge ap-auto';dot.className='bdot live';}
-  else if(d.state==='wind'||d.state==='Wind'){badge.textContent='VENT';badge.className='ap-badge ap-wind';dot.className='bdot live';}
-  else if(d.state==='route'||d.state==='Route'){badge.textContent='ROUTE';badge.className='ap-badge ap-auto';dot.className='bdot live';}
-else{badge.textContent='STANDBY';badge.className='ap-badge ap-standby';dot.className='bdot';}
-  T('apMode','Mode : '+({auto:'Cap magnétique',wind:'Vent',route:'Route (Track)',standby:'Standby'}[String(d.state).toLowerCase()]||d.state||'—'));
-T('apTarget',d.heading!=null?Math.round(parseFloat(d.heading)):'—');
-}
+/* ═════ OUTILS ═════ */
+function $(id){return document.getElementById(id);}
+function pad3(n){return String(n).padStart(3,'0');}
+function beaufort(k){var b=[1,4,7,11,17,22,28,34,41,48,56,64];for(var i=0;i<b.length;i++)if(k<b[i])return i;return 12;}
+function wcol(k){return k<12?'c-green':k<17?'c-lime':k<22?'c-yellow':k<28?'c-orange':'c-red';}
+function colHex(k){return k<12?'#3ddc97':k<17?'#a6e35a':k<22?'#ffd34d':k<28?'#ff9f43':'#ff5a6e';}
+function card(d){return['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round((((d%360)+360)%360)/22.5)%16];}
+function fmtLat(v){var a=Math.abs(v),d=Math.floor(a);return d+'° '+((a-d)*60).toFixed(3)+'′ '+(v>=0?'N':'S');}
+function fmtLon(v){var a=Math.abs(v),d=Math.floor(a);return String(d).padStart(3,'0')+'° '+((a-d)*60).toFixed(3)+'′ '+(v>=0?'E':'O');}
+function hav(a,b,c,d){var R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function wx(c){if(c==null)return'';if(c===0)return'☀️';if(c<=2)return'🌤';if(c===3)return'☁️';if(c<=48)return'🌫';if(c<=57)return'🌦';if(c<=67)return'🌧';if(c<=77)return'🌨';if(c<=82)return'🌦';if(c<=86)return'🌨';return'⛈';}
 
-/* ════ COMPAS ════ */
-function drawC(dir,spd){
-  var cv=document.getElementById('compassNav');if(!cv)return;
-  var sz=cv.width,ctx=cv.getContext('2d'),cx=sz/2,cy=sz/2,R=sz/2-14;
-  ctx.clearRect(0,0,sz,sz);
-  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle='#1a3d5e';ctx.lineWidth=1.5;ctx.stroke();
-  for(var i=0;i<360;i+=5){var r=(i-90)*Math.PI/180,maj=i%90===0,mid=i%30===0,len=maj?10:mid?6:3;
-    ctx.beginPath();ctx.moveTo(cx+R*Math.cos(r),cy+R*Math.sin(r));ctx.lineTo(cx+(R-len)*Math.cos(r),cy+(R-len)*Math.sin(r));
-    ctx.strokeStyle=maj?'#2a5580':'#112233';ctx.lineWidth=maj?1.5:.8;ctx.stroke();}
-  ctx.font='bold 11px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  [{l:'N',a:0,c:'#ff3b60'},{l:'E',a:90,c:'#5a85a8'},{l:'S',a:180,c:'#5a85a8'},{l:'O',a:270,c:'#5a85a8'}]
-  .forEach(function(p){var r=(p.a-90)*Math.PI/180;ctx.fillStyle=p.c;ctx.fillText(p.l,cx+(R-17)*Math.cos(r),cy+(R-17)*Math.sin(r));});
-  var bf=beaufort(spd),col=bf>=9?'#ff3b60':bf>=7?'#ff8c42':bf>=5?'#ffe033':'#00e5ff';
-  var AL=R*0.62;
-  ctx.save();ctx.translate(cx,cy);ctx.rotate((dir%360)*Math.PI/180);
-  ctx.shadowColor=col;ctx.shadowBlur=16;
-  ctx.beginPath();ctx.moveTo(0,AL*.4);ctx.lineTo(0,-AL);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(0,-AL);ctx.lineTo(-10,-AL+18);ctx.lineTo(10,-AL+18);ctx.closePath();ctx.fillStyle=col;ctx.fill();
-  ctx.restore();
-  ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fillStyle='#020a12';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
-}
-
-/* ════ HELPERS ════ */
-function beaufort(kt){if(kt<1)return 0;if(kt<4)return 1;if(kt<7)return 2;if(kt<11)return 3;if(kt<17)return 4;if(kt<22)return 5;if(kt<28)return 6;if(kt<34)return 7;if(kt<41)return 8;if(kt<48)return 9;if(kt<56)return 10;if(kt<64)return 11;return 12;}
-function card(d){if(d==null)return'—';return['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(((d%360)+360)%360/22.5)%16];}
-function T(id,v){var e=document.getElementById(id);if(e)e.textContent=(v!==null&&v!==undefined)?v:'—';}
-function setDot(id,s){var d=document.getElementById(id);if(d)d.className='bdot'+(s==='live'?' live':s==='err'?' err':s==='warn'?' warn':'');}
+window.addEventListener('resize',drawChart);
+drawCompass();drawChart();
+loadScript('https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js',connect);
 </script>
-  <script src="collision.js"></script>
 </body>
 </html>
