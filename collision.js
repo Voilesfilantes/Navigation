@@ -43,7 +43,53 @@
     hidden = false; // la prochaine alerte réapparaîtra
   }
 
+  // --- Bouton NAV / PORT (sous le pilote) ---
+  var MODE_TOPIC = 'voilesfilantes/collision/mode';
+  var CMD_TOPIC = 'voilesfilantes/collision/cmd';
+  var mode = null;
+  css.textContent +=
+    '#vfCollMode{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}' +
+    '#vfCollMode button{flex:1;min-width:220px;padding:12px;border-radius:10px;border:2px solid #5a85a8;' +
+    'background:#0a1a2e;color:#c8dff0;font:700 15px system-ui,sans-serif;cursor:pointer}' +
+    '#vfCollMode button.nav{border-color:#00ff99;color:#00ff99}' +
+    '#vfCollMode button.port{border-color:#5a85a8;color:#5a85a8}' +
+    '#vfCollMode small{color:#5a85a8;width:100%}';
+  var box = document.createElement('div');
+  box.id = 'vfCollMode';
+  box.innerHTML = '<button type="button" id="vfCollModeBtn">Alerte collision : …</button>' +
+    '<small id="vfCollModeInfo">En attente du Pi…</small>';
+  var anchor = document.querySelector('.ap-panel');
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+  else document.body.appendChild(box);
+  var btn = document.getElementById('vfCollModeBtn');
+  var info = document.getElementById('vfCollModeInfo');
+
+  function renderMode() {
+    if (mode === 'nav') {
+      btn.className = 'nav';
+      btn.textContent = '🛟 Alerte collision : NAV (active) — passer en PORT';
+      info.textContent = 'Bandeau + buzzer si un bateau AIS approche.';
+    } else if (mode === 'port') {
+      btn.className = 'port';
+      btn.textContent = '⚓ Alerte collision : PORT (coupée) — passer en NAV';
+      info.textContent = 'Alerte coupée au port. Pense à passer en NAV avant de partir.';
+    }
+  }
+
+  btn.onclick = function () {
+    if (typeof vfSignedPublish !== 'function') { info.textContent = 'Commande indisponible (clé ?)'; return; }
+    var next = mode === 'nav' ? 'port' : 'nav';
+    info.textContent = 'Envoi…';
+    Promise.resolve(vfSignedPublish(CMD_TOPIC, { mode: next })).catch(function () {
+      info.textContent = 'Échec de l\'envoi';
+    });
+  };
+
   function onMsg(t, msg) {
+    if (t === MODE_TOPIC) {
+      try { var m = JSON.parse(msg.toString()); mode = m.mode; renderMode(); if (mode !== 'nav') hide(); } catch (e) {}
+      return;
+    }
     if (t !== TOPIC) return;
     var d;
     try { d = JSON.parse(msg.toString()); } catch (e) { return; }
@@ -65,7 +111,7 @@
     if (!c || c === hooked || typeof c.on !== 'function') return;
     hooked = c;
     c.on('message', onMsg);
-    c.on('connect', function () { c.subscribe(TOPIC); });
-    if (c.connected) c.subscribe(TOPIC);
+    c.on('connect', function () { c.subscribe(TOPIC); c.subscribe(MODE_TOPIC); });
+    if (c.connected) { c.subscribe(TOPIC); c.subscribe(MODE_TOPIC); }
   }, 1000);
 })();
