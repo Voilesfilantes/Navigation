@@ -34,6 +34,13 @@
     if (d.mmsi) parts.push('MMSI ' + d.mmsi);
     if (d.dist != null) parts.push(d.dist + ' m');
     if (d.bearing != null) parts.push('relèvement ' + d.bearing + '°');
+    parts.push('CPA ' + (d.cpa != null ? (d.cpa >= 1852 ? (d.cpa / 1852).toFixed(1) + ' NM' : d.cpa + ' m') : '—'));
+    if (d.tcpa != null) {
+      var mn = Math.floor(Math.abs(d.tcpa) / 60), s = Math.abs(d.tcpa) % 60;
+      parts.push('TCPA ' + (d.tcpa < 0 ? 'passé' : mn + ' min ' + (s < 10 ? '0' : '') + s + ' s'));
+    } else {
+      parts.push('TCPA —');
+    }
     document.getElementById('vfCollTxt').textContent = parts.join(' · ');
     if (!hidden) bar.style.display = 'flex';
   }
